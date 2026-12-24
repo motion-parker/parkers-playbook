@@ -255,6 +255,7 @@ dialog::backdrop{background:#0000007a;-webkit-backdrop-filter:blur(14px);backdro
 #facts{max-width:1240px;margin:clamp(48px,6vw,84px) auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 24px;align-items:end}
 #facts b{display:block;font-weight:600;font-size:clamp(56px,8vw,96px);line-height:1;letter-spacing:-.055em}
 #facts .hu{grid-column:1/-1;order:-1}#facts .hu img{display:block;width:100%;max-width:680px;height:auto;margin:auto;border-radius:clamp(28px,4vw,44px);box-shadow:0 50px 80px -46px #0000008c}
+#facts .wn{order:-1;align-self:start}#facts .wn i{font-style:normal;font-variant-numeric:tabular-nums}#facts .wn span{margin:12px auto 0}#facts .top{grid-column:1/-1;margin-top:clamp(0px,2vw,24px)}#facts .top b{font-size:min(34vw,320px);line-height:.95;letter-spacing:-.07em}#facts .top span{color:#000;font-weight:600;font-size:clamp(24px,3.4vw,40px);letter-spacing:-.035em}
 #parker .big span{transition:color .35s}#facts span{display:block;color:var(--soft);margin:0 auto 12px;max-width:15em;line-height:1.35}
 
 </style>
@@ -262,7 +263,10 @@ dialog::backdrop{background:#0000007a;-webkit-backdrop-filter:blur(14px);backdro
   <h2>Hi, I'm Parker.</h2>
   <p class="big"><b>Dad and husband first. Entrepreneur second.</b> Everything I know came from doing it. This is where I'm putting what works, so you can skip the part where it doesn't.</p>
   <div id="ink"><img id="sig" src="signature.png" width="900" height="330" alt="Parker Harris signature"></div>
-  <div id="facts"><div><span>I've been doing marketing, advertising, websites and search since</span><b>2021</b></div><figure class="hu"><img src="parker.jpg" loading="lazy" decoding="async" width="1178" height="1168" alt="Parker in a hoodie, looking down at his phone in a plane cabin"></figure><div><span>I co-founded Motion Marketing in Northwest Arkansas in</span><b>2026</b></div></div>
+  <div id="facts"><div><span>I've been doing marketing, advertising, websites and search since</span><b>2021</b></div><figure class="hu"><img src="parker.jpg" loading="lazy" decoding="async" width="1178" height="1168" alt="Parker in a hoodie, looking down at his phone in a plane cabin"></figure>
+  <div class="wn top"><b><i data-c="100">100</i>M</b><span>views for one client</span></div>
+  <div class="wn"><b><i data-c="160">160</i>K</b><span>followers gained for that same client</span></div>
+  <div class="wn"><b><i data-c="20">20</i></b><span>websites designed, give or take. You're on one of them.</span></div><div><span>I co-founded Motion Marketing in Northwest Arkansas in</span><b>2026</b></div></div>
 </section>
 
 <style>
@@ -439,6 +443,8 @@ const big=document.querySelector('#parker .big');if(!calm){const w=n=>[...n.chil
 const ws=[...big.querySelectorAll('span')],links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash));let was=-1;
 const track=()=>{const b=big.getBoundingClientRect(),q=(innerHeight*.88-b.top)/(innerHeight*.5);ws.forEach((s,i)=>s.style.color=q>i/ws.length?'#000':'#8e8e93');
   let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});if(k!==was){was=k;links.forEach((a,i)=>a.classList.toggle('on',i===k));const d=$('dot').style;d.width=links[k].offsetWidth+'px';d.transform=`translateX(${links[k].offsetLeft}px)`}};
+/* the wins count up when you reach them */
+if(!calm){const wo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.c;wo.unobserve(el);let t0=0;const f=t=>{t0=t0||t;const q=cl((t-t0)/1500);el.textContent=Math.round(to*(1-(1-q)**4));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});document.querySelectorAll('[data-c]').forEach(e=>{e.textContent=0;wo.observe(e)})}
 /* the signature is written stroke by stroke: each ink pixel knows when the pen reaches it (red+blue = time, green = ink) */
 if(!calm){const box=$('ink'),im=new Image();im.onload=()=>{try{
   const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;c.setAttribute('aria-hidden','true');const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
