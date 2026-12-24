@@ -68,7 +68,7 @@ nav a.on{color:#000}
 .turn>.cover,.turn>.in0,#book>.rear{inset:-5px -6px -5px 0}
 .paper{box-shadow:inset 0 0 0 .5px #00000026}
 .one{position:absolute;left:12%;right:12%;top:12%;text-align:left;font-weight:600;font-size:calc(var(--w)*.135);line-height:1.04;letter-spacing:-.045em}
-@media(max-width:640px){nav a{padding:0 15px}#say1 h1{font-size:min(23.5vw,15svh);line-height:.86}#say1 h1 span{display:block}#stage{bottom:23svh;--w:min(58vw,35svh)}#low{flex-direction:column;align-items:center;text-align:center;gap:16px}#low .sub{max-width:none;font-size:18px}}
+@media(max-width:640px){nav a{padding:0 15px}#say1{top:max(90px,calc(9svh + 14px))}#say1 h1{font-size:min(23.5vw,15svh);line-height:.86}#say1 h1 span{display:block}#stage{--b:max(23svh,172px);bottom:var(--b);--w:min(58vw,35svh,calc((100svh - var(--b) - 104px - 40.5vw)/1.34))}#low{flex-direction:column;align-items:center;text-align:center;gap:16px}#low .sub{max-width:none;font-size:18px}}
 </style>
 <nav aria-label="Main"><div><a href="#scene">Playbook</a><a href="#tools">Tools</a><a href="#plays">Plays</a><a href="#parker">Parker</a><i id="dot"></i></div></nav>
 <section id="scene">
@@ -203,7 +203,7 @@ dialog::backdrop{background:#0000007a;-webkit-backdrop-filter:blur(14px);backdro
   <h2>Hi, I'm Parker.</h2>
   <p class="big"><b>Dad and husband first. Entrepreneur second.</b> Everything I know came from doing it. This is where I'm putting what works, so you can skip the part where it doesn't.</p>
   <div id="ink"><img id="sig" src="signature.png" width="900" height="330" alt="Parker Harris signature"></div>
-  <div id="facts"><div><b>2021</b><span>Doing marketing, advertising, websites and search ever since</span></div><figure class="hu"><img src="parker.jpg" width="1178" height="1168" alt="Parker in a hoodie, looking down at his phone in a plane cabin"></figure><div><b>2026</b><span>Founded Motion Marketing in Northwest Arkansas</span></div></div>
+  <div id="facts"><div><b>2021</b><span>Doing marketing, advertising, websites and search ever since</span></div><figure class="hu"><img src="parker.jpg" width="1178" height="1168" alt="Parker in a hoodie, looking down at his phone in a plane cabin"></figure><div><b>2026</b><span>Co-founded Motion Marketing in Northwest Arkansas</span></div></div>
 </section>
 
 <style>
