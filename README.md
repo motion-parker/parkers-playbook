@@ -24,7 +24,7 @@ One page, no build step. Open `index.html` in a browser and it runs.
 All of these are in `index.html`.
 
 - **Add a tweet card:** add a line to the `SAUCE` list. Use `|` to start a new paragraph.
-- **Launch a play:** find it in the `PL` list, swap the "what you'll get" list for the real steps, and change `false` to `true` at the end. The card stops saying "Coming soon" by itself.
+- **Launch a play:** find it in the `PL` list, swap the short version for the full steps, and change `false` to `true` at the end. The card stops saying "Coming soon" by itself.
 - **Change the goal calculator choices:** edit the `G` (monthly goals) and `C` (customer price) lists.
 
 ## Put it live with GitHub Pages
