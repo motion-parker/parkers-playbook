@@ -218,14 +218,14 @@ dialog::backdrop{background:#0000007a;-webkit-backdrop-filter:blur(14px);backdro
 </style>
 <section id="goal">
   <div id="burst"></div>
-  <h2>Shrink the goal.</h2><p class="sub">Big numbers are scary. This one isn't.</p>
-  <div id="big">3</div><p id="unit">conversations a day</p><p class="sub" id="math"></p>
+  <h2>Shrink the goal.</h2><p class="sub" id="scary">Big numbers are scary. This one isn't.</p>
+  <div id="big">4</div><p id="unit">conversations a day</p><p class="sub" id="math"></p>
   <div id="dials">
-    <div><label for="d1">Monthly goal<output id="o1"></output></label><input class="sl" type="range" id="d1" min="0" max="9" value="4"></div>
+    <div><label for="d1">Monthly sales goal<output id="o1"></output></label><input class="sl" type="range" id="d1" min="0" max="9" value="4"></div>
     <div><label for="d2">One customer pays<output id="o2"></output></label><input class="sl" type="range" id="d2" min="0" max="9" value="4"></div>
     <div><label for="d3">Who says yes<output id="o3"></output></label><input class="sl" type="range" id="d3" min="1" max="10" value="7"></div>
   </div>
-  <p id="gtip" aria-live="polite"></p><p class="note">Over 30 days, counting every sale as a new customer.</p>
+  <p id="gtip" aria-live="polite"></p><p class="note">Based on 22 working days, counting every sale as a new customer. Sales, not profit.</p>
 </section>
 
 <style>
@@ -350,15 +350,17 @@ const deal=()=>{const c=$('card'),old=c.cloneNode(true);hi=(hi+1)%SAUCE.length;p
   c.animate([{transform:'translateY(13px) scale(.95)'},{transform:'none'}],{duration:460,easing:'cubic-bezier(.2,1.3,.4,1)'})};
 $('more').onclick=deal;$('deck').onclick=deal;
 
-/* ---- shrink the goal ---- */
+/* ---- shrink the goal: 22 working days, 4.4 weeks a month ---- */
 const G=[1000,2500,5000,7500,10000,15000,20000,30000,50000,100000],C=[25,50,100,250,500,750,1000,1500,2500,5000],usd=n=>'$'+n.toLocaleString('en-US'),many=(n,w)=>n.toLocaleString('en-US')+' '+w+(n===1?'':'s');
 const bar=e=>e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%');
 const roll=(el,to)=>{const a=+el.dataset.n||0,t0=performance.now(),me=el.k=(el.k||0)+1;el.dataset.n=to;if(calm||a===to)return el.textContent=to.toLocaleString('en-US');const f=n=>{if(el.k!==me)return;const t=cl((n-t0)/450),v=Math.round(a+(to-a)*(1-(1-t)**3));el.textContent=v.toLocaleString('en-US');if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const shrink=()=>{const g=G[$('d1').value],c=C[$('d2').value],n=11-$('d3').value,cu=Math.ceil(g/c),co=cu*n,day=co/30;
+const shrink=()=>{const g=G[$('d1').value],c=C[$('d2').value],n=11-$('d3').value,cu=Math.ceil(g/c),co=cu*n,day=co/22;
   $('o1').textContent=usd(g);$('o2').textContent=usd(c);$('o3').textContent=n===1?'Everybody':'1 in '+n;[1,2,3].forEach(i=>bar($('d'+i)));
-  const[v,u]=day>1?[Math.ceil(day),'a day']:co>4?[Math.ceil(co/4.3),'a week']:[co,'this month'],ok=day<=2,S=$('goal'),B=$('big');
+  const[v,u]=day>1?[Math.ceil(day),'a day']:co>4?[Math.ceil(co/4.4),'a week']:[co,'this month'],ok=day<=2,top=+$('d2').value===9,S=$('goal'),B=$('big');
   roll(B,v);const L=String(v.toLocaleString('en-US')).length;B.style.fontSize=L>2?`min(${Math.round(150/L)}vw,${L>4?230:300}px)`:'';B.style.lineHeight=L>3?1.24:'';$('unit').textContent=`conversation${v===1?'':'s'} ${u}`;$('math').textContent=`${many(cu,'customer')}. ${many(co,'conversation')}. One month.`;
-  $('gtip').textContent=ok?'That\'s it. That\'s the whole goal.':day<=6?'Doable. Now nudge your price up and watch it drop.':'Too much for one person. Raise the price or get more people to say yes.';
+  $('gtip').textContent=ok?'That\'s it. That\'s the whole goal.':v<=10?top?(n>1?'Doable. Get better at closing and watch it drop.':'Doable. Now go have them.'):'Doable. Now nudge your price up and watch it drop.':
+    v<=25?'That\'s a real day of work. Block the time and go.':'Too much for one person. '+(top?(n>1?'Get more people to say yes, or give it more time.':'Give it more time, or get some help.'):n>1?'Raise the price or get more people to say yes.':'Raise the price.');
+  $('scary').textContent=u==='a day'&&v>25?'Big numbers are scary. Yeah, this one too.':'Big numbers are scary. This one isn\'t.';
   const b=$('burst').style;b.left='50%';b.top=B.offsetTop+B.offsetHeight/2+'px';S.style.setProperty('--k',Math.ceil(Math.hypot(S.offsetWidth/2,S.offsetHeight*.75)/100)+1);S.classList.toggle('go',ok)};
 [1,2,3].forEach(i=>$('d'+i).addEventListener('input',shrink));shrink();
 
