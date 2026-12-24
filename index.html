@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://playbooksbyparker.com/#site","url":"https://playbooksbyparker.com/","name":"Playbooks by Parker","description":"Free plays for work and life.","publisher":{"@id":"https://playbooksbyparker.com/#parker"}},{"@type":"Person","@id":"https://playbooksbyparker.com/#parker","name":"Parker Harris","url":"https://playbooksbyparker.com/","image":"https://playbooksbyparker.com/parker.jpg","jobTitle":"Co-founder","worksFor":{"@type":"Organization","name":"Motion Marketing"},"sameAs":["https://www.instagram.com/parker.motion"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="claude:search" content="Coming soon site for Playbooks by Parker, a personal brand site of free plays on sleep, water, focus, business, growth and people. A black book spins and opens as you scroll, with light flooding out of its pages, followed by a calculator that shrinks a money goal into daily conversations, a dot grid counting the Saturdays you have left, locked previews of six plays and a link to message for early access. Minimal product-page look in black, white and light gray.">
+<meta name="claude:search" content="Coming soon site for Playbooks by Parker, a personal brand site of free plays on sleep, water, focus, business, growth and people. A black book spins and opens as you scroll, with light flooding out of its pages, followed by a calculator that shrinks a money goal into daily conversations, a dot grid counting the Saturdays you have left, a shelf of four playbooks (Mindset, Business, Productivity, Health) that turn to face you and open their plays and a link to message for early access. Minimal product-page look in black, white and light gray.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 /* One object, a lot of air. Opens in the dark; everything answers a touch. */
@@ -91,7 +91,7 @@ nav a.on{color:#000}
 @media(max-width:640px){nav a{padding:0 15px}#say1{top:max(90px,calc(9svh + 14px))}#say1 h1{font-size:min(21vw,15svh);line-height:.86}#say1 h1 span{display:block}#stage{--b:max(23svh,172px);bottom:var(--b);--w:min(58vw,35svh,calc((100svh - var(--b) - 104px - 36.5vw)/1.34))}#low{flex-direction:column;align-items:center;text-align:center;gap:16px}#low .sub{max-width:none;font-size:18px}}
 @media(max-width:350px){nav a{padding-inline:11px!important}}
 </style>
-<nav aria-label="Main"><div><a href="#scene">Playbooks</a><a href="#tools">Tools</a><a href="#plays">Plays</a><a href="#parker">Parker</a><i id="dot"></i></div></nav>
+<nav aria-label="Main"><div><a href="#books">Playbooks</a><a href="#plays">Plays</a><a href="#tools">Tools</a><a href="#parker">Parker</a><i id="dot"></i></div></nav>
 <main>
 <section id="scene">
   <div id="stick">
@@ -110,6 +110,76 @@ nav a.on{color:#000}
     </div>
   </div>
 </section>
+
+<style>
+#plays{padding-inline:0}
+#rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:clamp(44px,6vw,76px);padding:10px max(22px,calc(50vw - 520px)) 64px;scroll-padding-inline:max(22px,calc(50vw - 520px))}
+#rail::-webkit-scrollbar{display:none}
+#rail button{flex:none;width:min(78vw,340px);height:min(112vw,460px);scroll-snap-align:start;border:0;border-radius:28px;text-align:left;padding:30px;display:flex;flex-direction:column;cursor:pointer;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#rail button{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}#rail button:active{transform:scale(.97)}
+#rail strong{font-weight:600;font-size:32px;line-height:1.08;text-wrap:balance;letter-spacing:-.04em}
+#rail em{font-style:normal;color:#b5b5ba;margin-top:8px;font-size:18px;line-height:1.35}
+#rail svg{width:100%;flex:1 1 0;min-height:0;margin-top:8px}
+#rail small{font-size:16px;line-height:36px;margin-bottom:-8px;color:#b5b5ba}
+#rail i{position:absolute;right:22px;bottom:22px;width:36px;height:36px;border-radius:50%;background:linear-gradient(#000,#000) center/14px 2px no-repeat,linear-gradient(#000,#000) center/2px 14px no-repeat,#fff}
+.nx{margin-top:-20px;display:flex;gap:12px;justify-content:center}
+.nx button{width:48px;height:48px;border:0;border-radius:50%;background:#e2e2e7;cursor:pointer;display:grid;place-items:center}.nx button:active{transform:scale(.94)}
+dialog{border:0;padding:0;border-radius:32px;width:min(640px,calc(100vw - 24px));max-height:min(92svh,860px);background:linear-gradient(160deg,#29292c,#0c0c0d 45%);color:#fff;overflow:auto;margin:auto;box-shadow:inset 0 1px 0 #ffffff4d,inset 0 0 0 1px #ffffff1a}
+dialog.vt[open]{animation:none}::view-transition-old(pc),::view-transition-new(pc){height:100%;width:100%;object-fit:cover;object-position:50% 0;overflow:clip}::view-transition-old(pc){animation-duration:.22s}
+::view-transition-group(pc){overflow:clip;border-radius:30px;animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.9,.2,1)}
+#sheet .sub{color:#b5b5ba}
+dialog[open]{animation:up .5s cubic-bezier(.2,.9,.2,1)}@keyframes up{from{opacity:0;transform:translateY(60px)}}
+dialog::backdrop{background:#0000007a;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#sheet{padding:clamp(28px,6vw,56px)}
+#sheet svg{display:block;width:100%;height:min(210px,17svh);margin:10px 0 16px}
+#sheet h3{font-weight:600;font-size:clamp(38px,7vw,54px);line-height:1.04;letter-spacing:-.045em;padding-right:52px}
+#sheet ol{list-style:none}
+#sheet li{padding:15px 0;border-top:1px solid #ffffff2b;color:#b5b5ba}#sheet li b{display:block;color:#fff;font-weight:600;font-size:21px;letter-spacing:-.025em}
+.in6{color:#b5b5ba;margin-bottom:12px}.cs{border-top:1px solid #ffffff2b;padding-top:22px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;font-weight:600}
+.pill.w{background:#fff;color:#000;padding:14px 28px}.pill.w:hover{background:#dcdce1}
+#x{position:sticky;float:right;top:18px;margin:18px 18px 0 0;width:44px;height:44px;border:0;border-radius:50%;background:#e8e8ed;cursor:pointer;display:grid;place-items:center;z-index:2}
+.xx,.oo{transform-box:fill-box;transform-origin:center}
+#rail .dr,#rail .tp{animation:none}#rail button:not(.go) :is(.dr,.tp,.xx,.oo){opacity:0}
+#rail .go .oo{animation:pp .45s var(--d,0s) cubic-bezier(.2,1.6,.4,1) backwards}
+#rail .go .xx{animation:pp .45s calc(var(--d,0s) + .2s) cubic-bezier(.2,1.6,.4,1) backwards}#rail .go .xx+.xx{animation-delay:calc(var(--d,0s) + .32s)}
+#rail .go .dr{animation:dr 1.25s calc(var(--d,0s) + .4s) cubic-bezier(.5,0,.2,1) backwards}
+#rail .go .tp{animation:tp .2s calc(var(--d,0s) + 1.5s) backwards}
+@keyframes pp{from{opacity:0;transform:scale(.2)}}
+.dr{stroke-dasharray:1 1;animation:dr 1.3s .25s cubic-bezier(.5,0,.2,1) backwards}.tp{animation:tp .2s 1.4s backwards}@keyframes tp{from{opacity:0}}@keyframes dr{from{stroke-dashoffset:1}}
+#books{padding:clamp(84px,11vw,150px) 0 0;background:#fff}
+#plays{padding:clamp(44px,5vw,70px) 0 clamp(90px,11vw,150px);background:linear-gradient(#fff,var(--g))}
+#shelf{--w:min(40.5vw,182px);--h:calc(var(--w)*1.46);--t:clamp(46px,12.6vw,54px);display:flex;justify-content:center;align-items:flex-end;gap:5px;margin-top:clamp(44px,6vw,76px);padding:14px 0 0}
+#shelf button{position:relative;flex:none;width:var(--t);height:var(--h);padding:0;border:0;background:none;cursor:pointer;perspective:1500px;perspective-origin:50% 38%;-webkit-tap-highlight-color:transparent;transition:width .8s cubic-bezier(.3,1.05,.3,1),margin .8s cubic-bezier(.3,1.05,.3,1)}
+#shelf button.on{width:calc(var(--w)*.95 + var(--t)*.42);margin:0 7px;z-index:1}
+#shelf .bx{position:absolute;left:0;top:0;width:var(--w);height:100%;transform-style:preserve-3d;transform-origin:0 50%;transform:translateX(var(--t)) translateY(0) rotateY(90deg);transition:transform .8s cubic-bezier(.3,1.05,.3,1)}
+#shelf button:not(.on):hover .bx{transform:translateX(var(--t)) translateY(-10px) rotateY(90deg)}
+#shelf .on .bx{transform:translateX(0) translateY(-6px) rotateY(-24deg)}
+#shelf .bx>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#shelf .c1{border-radius:2px 7px 7px 2px;background:linear-gradient(118deg,var(--a),var(--b) 30%,var(--c) 64%,var(--b));color:var(--i);overflow:hidden;text-align:left}
+#shelf .c1::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000004d 0,#ffffff26 1.4%,#0000 4%,#0000003d 6.5%,#ffffff26 7.8%,#0000 9.5%)}
+#shelf .c1::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff66,inset -1px 0 0 #ffffff33}
+#shelf .c1 b{position:absolute;left:15%;right:4%;top:9%;font-weight:600;font-size:calc(var(--w)*.142);line-height:1;letter-spacing:-.045em}
+#shelf .c1 span{position:absolute;left:15%;bottom:7%;font-size:max(13px,calc(var(--w)*.068));opacity:.72}
+#shelf .c1 svg{position:absolute;left:13%;width:76%;top:32%;height:44%;overflow:visible}
+#shelf .sp1{width:var(--t);right:auto;transform-origin:0 50%;transform:rotateY(-90deg) translateX(calc(var(--t)*-1));border-radius:3px;background:linear-gradient(90deg,var(--c),var(--a) 22%,var(--b) 55%,var(--c));color:var(--i);box-shadow:inset 0 1px 0 #ffffff4d,inset 0 0 0 .5px #00000026}
+#shelf .sp1::before,#shelf .sp1::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;opacity:.28;top:7%}#shelf .sp1::after{top:auto;bottom:7%}
+#shelf .sp1 b{position:absolute;inset:11% 0;writing-mode:vertical-rl;line-height:var(--t);font-weight:600;font-size:calc(var(--t)*.4);letter-spacing:-.025em;text-align:left;white-space:nowrap}
+#shelf .bx>.pg{left:auto;right:2px;width:calc(var(--t) - 4px);inset-block:3px;transform-origin:100% 50%;transform:rotateY(90deg) translateX(100%);background:repeating-linear-gradient(90deg,#fff 0 1px,#d4d4d9 1px 2.5px)}
+#ledge{height:16px;width:min(96vw,860px);margin:0 auto;border-radius:3px;background:linear-gradient(#fff,#d9d9de 30%,#bcbcc3);box-shadow:0 34px 40px -22px #0000004d,0 -1px 0 #0000001a}
+#pn{font-weight:600;font-size:clamp(32px,4vw,48px);letter-spacing:-.04em;line-height:1.05}
+#pn+.sub{margin-top:.35em}
+@media(min-width:760px){#shelf{--w:clamp(230px,22vw,290px);--t:clamp(74px,6.6vw,92px);gap:8px}#shelf button.on{margin:0 20px}#ledge{height:20px}}
+</style>
+<section id="books">
+  <div style="padding:0 22px"><h2>Pick your playbook.</h2><p class="sub">One for each part of life.</p></div>
+  <div id="shelf" role="group" aria-label="Playbooks"></div><div id="ledge"></div>
+</section>
+<section id="plays">
+  <div style="padding:0 22px" aria-live="polite"><h3 id="pn"></h3><p class="sub" id="pc"></p></div>
+  <div id="rail" tabindex="0" aria-label="Plays"></div>
+  <div class="nx"><button id="pv" aria-label="Previous plays"><svg width="12" height="20" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10 10 18"/></svg></button><button id="nx" aria-label="More plays"><svg width="12" height="20" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2 10 10 2 18"/></svg></button></div>
+</section>
+<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Close"><svg width="16" height="16" stroke="#000" stroke-width="2.4" stroke-linecap="round"><path d="M2 2 14 14M14 2 2 14"/></svg></button><div id="sheet"></div></dialog>
 
 <style>
 #mad{max-width:17em;margin:0 auto;font-size:clamp(30px,5vw,60px);font-weight:600;line-height:1.28;letter-spacing:-.04em}
@@ -176,48 +246,6 @@ nav a.on{color:#000}
   <p id="last"></p>
 </section>
 
-<style>
-#plays{padding-inline:0}
-#rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:clamp(44px,6vw,76px);padding:10px max(22px,calc(50vw - 520px)) 64px;scroll-padding-inline:max(22px,calc(50vw - 520px))}
-#rail::-webkit-scrollbar{display:none}
-#rail button{flex:none;width:min(78vw,340px);height:min(112vw,460px);scroll-snap-align:start;border:0;border-radius:28px;text-align:left;padding:30px;display:flex;flex-direction:column;cursor:pointer;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-#rail button{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}#rail button:active{transform:scale(.97)}
-#rail strong{font-weight:600;font-size:32px;line-height:1.08;text-wrap:balance;letter-spacing:-.04em}
-#rail em{font-style:normal;color:#b5b5ba;margin-top:8px;font-size:18px;line-height:1.35}
-#rail svg{width:100%;flex:1 1 0;min-height:0;margin-top:8px}
-#rail small{font-size:16px;line-height:36px;margin-bottom:-8px;color:#b5b5ba}
-#rail i{position:absolute;right:22px;bottom:22px;width:36px;height:36px;border-radius:50%;background:linear-gradient(#000,#000) center/14px 2px no-repeat,linear-gradient(#000,#000) center/2px 14px no-repeat,#fff}
-.nx{margin-top:-20px;display:flex;gap:12px;justify-content:center}
-.nx button{width:48px;height:48px;border:0;border-radius:50%;background:#e2e2e7;cursor:pointer;display:grid;place-items:center}.nx button:active{transform:scale(.94)}
-dialog{border:0;padding:0;border-radius:32px;width:min(640px,calc(100vw - 24px));max-height:min(92svh,860px);background:linear-gradient(160deg,#29292c,#0c0c0d 45%);color:#fff;overflow:auto;margin:auto;box-shadow:inset 0 1px 0 #ffffff4d,inset 0 0 0 1px #ffffff1a}
-dialog.vt[open]{animation:none}::view-transition-old(pc),::view-transition-new(pc){height:100%;width:100%;object-fit:cover;object-position:50% 0;overflow:clip}::view-transition-old(pc){animation-duration:.22s}
-::view-transition-group(pc){overflow:clip;border-radius:30px;animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.9,.2,1)}
-#sheet .sub{color:#b5b5ba}
-dialog[open]{animation:up .5s cubic-bezier(.2,.9,.2,1)}@keyframes up{from{opacity:0;transform:translateY(60px)}}
-dialog::backdrop{background:#0000007a;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-#sheet{padding:clamp(28px,6vw,56px)}
-#sheet svg{display:block;width:100%;height:min(210px,17svh);margin:10px 0 16px}
-#sheet h3{font-weight:600;font-size:clamp(38px,7vw,54px);line-height:1.04;letter-spacing:-.045em;padding-right:52px}
-#sheet ol{list-style:none}
-#sheet li{padding:15px 0;border-top:1px solid #ffffff2b;color:#b5b5ba}#sheet li b{display:block;color:#fff;font-weight:600;font-size:21px;letter-spacing:-.025em}
-.in6{color:#b5b5ba;margin-bottom:12px}.cs{border-top:1px solid #ffffff2b;padding-top:22px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;font-weight:600}
-.pill.w{background:#fff;color:#000;padding:14px 28px}.pill.w:hover{background:#dcdce1}
-#x{position:sticky;float:right;top:18px;margin:18px 18px 0 0;width:44px;height:44px;border:0;border-radius:50%;background:#e8e8ed;cursor:pointer;display:grid;place-items:center;z-index:2}
-.xx,.oo{transform-box:fill-box;transform-origin:center}
-#rail .dr,#rail .tp{animation:none}#rail button:not(.go) :is(.dr,.tp,.xx,.oo){opacity:0}
-#rail .go .oo{animation:pp .45s var(--d,0s) cubic-bezier(.2,1.6,.4,1) backwards}
-#rail .go .xx{animation:pp .45s calc(var(--d,0s) + .2s) cubic-bezier(.2,1.6,.4,1) backwards}#rail .go .xx+.xx{animation-delay:calc(var(--d,0s) + .32s)}
-#rail .go .dr{animation:dr 1.25s calc(var(--d,0s) + .4s) cubic-bezier(.5,0,.2,1) backwards}
-#rail .go .tp{animation:tp .2s calc(var(--d,0s) + 1.5s) backwards}
-@keyframes pp{from{opacity:0;transform:scale(.2)}}
-.dr{stroke-dasharray:1 1;animation:dr 1.3s .25s cubic-bezier(.5,0,.2,1) backwards}.tp{animation:tp .2s 1.4s backwards}@keyframes tp{from{opacity:0}}@keyframes dr{from{stroke-dashoffset:1}}
-</style>
-<section class="g" id="plays">
-  <div style="padding:0 22px"><h2>Six plays, loading.</h2><p class="sub">Simple things, done daily. Full plays coming soon.</p></div>
-  <div id="rail" tabindex="0" aria-label="Plays"></div>
-  <div class="nx"><button id="pv" aria-label="Previous plays"><svg width="12" height="20" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10 10 18"/></svg></button><button id="nx" aria-label="More plays"><svg width="12" height="20" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2 10 10 2 18"/></svg></button></div>
-</section>
-<dialog id="dlg" aria-labelledby="dt"><button id="x" aria-label="Close"><svg width="16" height="16" stroke="#000" stroke-width="2.4" stroke-linecap="round"><path d="M2 2 14 14M14 2 2 14"/></svg></button><div id="sheet"></div></dialog>
 
 <style>
 #parker .big{max-width:20em;margin:clamp(28px,4vw,44px) auto 0;font-size:clamp(25px,3.6vw,42px);font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--soft);text-wrap:pretty}
@@ -351,26 +379,55 @@ const di=new IntersectionObserver(e=>{if(e[0].isIntersecting){di.disconnect();if
 /* ---- plays: o = you, x = in the way, d = the line ---- */
 /* [name, line under it, drawing, the short version, live].
    To launch a play, swap the short version for the full steps and change false to true. */
-const PL=[
+/* Four books. Add a play by copying a row; the count and numbering update by themselves.
+   Colors are [light, middle, dark, text]. */
+const BK=[
+{n:"Mindset",c:["#5a5a5f", "#1c1c1e", "#0a0a0b", "#fff"],p:[
 ["Control what you can","Let the rest go.",[60,170],[[150,120]],'M60 152C60 60 150 40 240 60',["Write down what's bothering you", "Cross out what you can't change", "Do one thing about what's left"],false],
 ["Keep your word","Start with the promises you make to yourself.",[60,60],[[200,60]],'M78 60C170 60 130 170 240 170',["Make one small promise tonight", "Keep it tomorrow, even if nobody would know", "Do that for a week before you add another"],false],
-["Do the hard thing first","The rest of the day gets lighter.",[50,112],[[120,56],[180,168]],'M68 112H250',["Pick the thing you've been avoiding", "Give it your first 30 minutes", "Then look at your phone"],false],
-["Handle the basics","Sleep, water, daylight.",[60,180],[[196,176]],'M78 180H128C196 180 60 60 130 52H240',["Go to bed at the same time most nights", "Drink water before coffee", "Get outside in the morning"],false],
 ["Be where you are","Most of your stress isn't happening right now.",[60,112],[[150,112]],'M60 94C60 20 240 20 240 100',["Notice when your mind has left the room", "Take one slow breath", "Go back to whoever's in front of you"],false],
-["Do honest work","Say it, do it, stand behind it.",[50,176],[[104,64],[196,64]],'M50 158C60 90 90 130 104 130S140 90 150 90 180 130 196 130 230 80 246 50',["Tell people exactly what they're getting", "Charge what's fair and don't apologize for it", "Finish what you said you'd finish"],false]];
+["Own it","Nobody can fix it faster than you.",[60,176],[[120,70],[196,150]],'M60 158V112H170V52H240',["Say what you did, no excuses", "Fix what you can today", "Move on once it's right"],false]]},
+{n:"Business",c:["#a2a2a9", "#66666c", "#4b4b50", "#fff"],p:[
+["Do honest work","Say it, do it, stand behind it.",[50,176],[[104,64],[196,64]],'M50 158C60 90 90 130 104 130S140 90 150 90 180 130 196 130 230 80 246 50',["Tell people exactly what they're getting", "Charge what's fair and don't apologize for it", "Finish what you said you'd finish"],false],
+["Listen first","They'll tell you what they need.",[56,60],[[190,64]],'M56 78C56 190 150 190 170 140S220 110 246 150',["Ask what's been bugging them", "Don't talk until they're done", "Say it back before you offer anything"],false],
+["Answer people","Nobody likes to wonder.",[56,170],[[96,80],[186,176]],'M72 162 244 58',["Reply the same day", "If you don't know yet, say that", "Tell them when they'll hear from you next"],false],
+["Ask for the work","They can't say yes if you never ask.",[56,112],[[170,112]],'M74 112H120C150 112 140 50 180 50S220 80 244 100',["Pick one person you can really help", "Tell them what you'd do", "Ask if they want to get started"],false]]},
+{n:"Productivity",c:["#f4f4f6", "#c3c3c9", "#a5a5ac", "#000"],p:[
+["Do the hard thing first","The rest of the day gets lighter.",[50,112],[[120,56],[180,168]],'M68 112H250',["Pick the thing you've been avoiding", "Give it your first 30 minutes", "Then look at your phone"],false],
+["Pick three","When everything matters, nothing gets done.",[50,176],[[90,60],[230,170]],'M50 158 104 100 150 140 246 52',["Write down everything on your mind", "Circle three", "Let the rest wait until tomorrow"],false],
+["Finish it","Half done isn't done.",[60,60],[[150,112]],'M78 60H240V168H92',["List what's sitting half finished", "Finish the smallest one today", "Don't start anything new until you do"],false],
+["Protect one hour","Somebody will always want it.",[150,176],[[70,100],[230,100]],'M150 158V46',["Block an hour before lunch", "Put your phone in another room", "Work on one thing until time's up"],false]]},
+{n:"Health",c:["#fff", "#f3f3f5", "#dcdce1", "#000"],p:[
+["Handle the basics","Sleep, water, daylight.",[60,180],[[196,176]],'M78 180H128C196 180 60 60 130 52H240',["Go to bed at the same time most nights", "Drink water before coffee", "Get outside in the morning"],false],
+["Go for a walk","Ten minutes counts.",[70,164],[[156,112]],'M70 146C60 30 250 30 244 112S150 190 110 168',["Leave your phone in your pocket", "Walk ten minutes in any direction", "Do it again tomorrow"],false],
+["Set up tomorrow","A good morning starts the night before.",[56,56],[[130,150],[220,70]],'M56 74C56 130 110 100 150 100S180 170 244 170',["Lay out what you need", "Plug your phone in across the room", "Lights out at the same time"],false],
+["Do the short one","Something beats nothing.",[70,112],[[196,60],[196,164]],'M88 112H168',["Cut the workout in half", "Do it anyway", "Come back tomorrow"],false]]}];
+let bi=-1,PL=[];
 const art=(p,a)=>`<svg viewBox="0 0 300 220" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><marker id="${a?'b':'a'}" viewBox="0 0 20 20" refX="14" refY="10" markerWidth="5" markerHeight="5" orient="auto"><path d="M5 2 14 10 5 18" stroke="#fff" stroke-width="4" fill="none"/></marker></defs>${p[3].map(([x,y])=>`<path class="xx" stroke="#77777d" d="M${x-10} ${y-10}l20 20M${x+10} ${y-10}l-20 20"/>`).join('')}<circle class="oo" cx="${p[2][0]}" cy="${p[2][1]}" r="14"/><path d="${p[4]}" ${a?'class="dr" pathLength="1"':'marker-end="url(#a)"'}/>${a?`<path class="tp" d="${p[4]}" stroke="none" marker-end="url(#b)"/>`:''}</svg>`;
 const rail=$('rail'),dlg=$('dlg');
-rail.innerHTML=PL.map((p,i)=>`<button class="metal" data-i="${i}"><strong>${p[0]}</strong><em>${p[1]}</em>${art(p,1)}<small>${p[6]?'Play it':'Coming soon'}</small><i></i></button>`).join('');
-rail.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PL[b.dataset.i];const fill=()=>{$('sheet').innerHTML=`<h3 id="dt">${p[0]}</h3><p class="sub">${p[1]}</p>${art(p,1)}${p[6]?'':'<p class="in6">The short version</p>'}<ol>${p[5].map(t=>`<li><b>${t}</b></li>`).join('')}</ol>${p[6]?'':'<p class="cs"><span>Full play coming soon.</span><a class="pill w" href="https://ig.me/m/parker.motion">Message me for first look</a></p>'}`;dlg.showModal();dlg.scrollTop=0};from=b;morph(b,dlg,fill)});
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PL[b.dataset.i];link(b.dataset.i);const fill=()=>{$('sheet').innerHTML=`<h3 id="dt">${p[0]}</h3><p class="sub">${p[1]}</p>${art(p,1)}${p[6]?'':'<p class="in6">The short version</p>'}<ol>${p[5].map(t=>`<li><b>${t}</b></li>`).join('')}</ol>${p[6]?'':'<p class="cs"><span>Full play coming soon.</span><a class="pill w" href="https://ig.me/m/parker.motion">Message me for first look</a></p>'}`;dlg.showModal();dlg.scrollTop=0};from=b;morph(b,dlg,fill)});
 let from=null;const VT=document.startViewTransition&&!calm;dlg.classList.toggle('vt',!!VT);
 function morph(a,b,f){if(!VT)return f();a.style.viewTransitionName='pc';document.startViewTransition(()=>{a.style.viewTransitionName='';b.style.viewTransitionName='pc';f()}).finished.finally(()=>b.style.viewTransitionName='')}
-const shut=()=>dlg.open&&morph(dlg,from,()=>{dlg.close();if(document.documentElement.dataset.kb===undefined)document.activeElement?.blur()});
+const shut=()=>dlg.open&&morph(dlg,from,()=>{dlg.close();link();if(document.documentElement.dataset.kb===undefined)document.activeElement?.blur()});
 $('x').onclick=shut;dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
 /* light follows the pointer, or the swipe on a phone */
-document.querySelectorAll('.metal').forEach(m=>{m.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=m.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;m.style.setProperty('--x',x*100+'%');m.style.setProperty('--y',y*100+'%');if(!calm){m.style.setProperty('--ry',(x-.5)*14+'deg');m.style.setProperty('--rx',(.5-y)*10+'deg')}});m.addEventListener('pointerleave',()=>{m.style.setProperty('--rx','0deg');m.style.setProperty('--ry','0deg')})});
-const glint=()=>[...rail.children].forEach(m=>{const b=m.getBoundingClientRect();m.style.setProperty('--x',110-(b.left+b.width/2)/innerWidth*100+'%')});rail.addEventListener('scroll',glint,{passive:true});glint();
+const shine=m=>{m.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=m.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;m.style.setProperty('--x',x*100+'%');m.style.setProperty('--y',y*100+'%');if(!calm){m.style.setProperty('--ry',(x-.5)*14+'deg');m.style.setProperty('--rx',(.5-y)*10+'deg')}});m.addEventListener('pointerleave',()=>{m.style.setProperty('--rx','0deg');m.style.setProperty('--ry','0deg')})};document.querySelectorAll('.metal').forEach(shine);
+const glint=()=>[...rail.children].forEach(m=>{const b=m.getBoundingClientRect();m.style.setProperty('--x',110-(b.left+b.width/2)/innerWidth*100+'%')});rail.addEventListener('scroll',glint,{passive:true});
 /* each card draws its play when it slides into view, and again if you swipe back to it */
-if(calm)[...rail.children].forEach(b=>b.classList.add('go'));else{const po=new IntersectionObserver(es=>{let n=0;es.sort((a,b)=>a.target.dataset.i-b.target.dataset.i).forEach(e=>{const c=e.target;if(e.intersectionRatio>=.6){if(!c.classList.contains('go')){c.style.setProperty('--d',n++*.22+'s');c.classList.add('go')}}else if(e.intersectionRatio<.2)c.classList.remove('go')})},{threshold:[0,.2,.6]});[...rail.children].forEach(b=>po.observe(b))}
+const po=new IntersectionObserver(es=>{let n=0;es.sort((a,b)=>a.target.dataset.i-b.target.dataset.i).forEach(e=>{const c=e.target;if(e.intersectionRatio>=.6){if(!c.classList.contains('go')){c.style.setProperty('--d',n++*.22+'s');c.classList.add('go')}}else if(e.intersectionRatio<.2)c.classList.remove('go')})},{threshold:[0,.2,.6]});
+/* ---- the shelf: tap a spine, the book turns to face you and its plays load below ---- */
+const shelf=$('shelf'),slug=(b,i)=>BK[b].n.toLowerCase()+'-'+(+i+1);
+/* every play has its own link, like #business-2 */
+const link=i=>{try{history.replaceState(null,'',i===undefined?location.pathname+location.search:'#'+slug(bi,i))}catch{}};
+shelf.innerHTML=BK.map((b,i)=>`<button data-b="${i}" aria-pressed="false" aria-label="${b.n} playbook, ${b.p.length} plays" style="--a:${b.c[0]};--b:${b.c[1]};--c:${b.c[2]};--i:${b.c[3]}"><div class="bx" aria-hidden="true"><div class="pg"></div><div class="sp1"><b>${b.n}</b></div><div class="c1"><b>${b.n}</b>${art(b.p[0]).replaceAll('#fff','currentColor').replaceAll('stroke="#77777d"','stroke="currentColor" opacity=".45"').replaceAll('"a"','"k'+i+'"').replaceAll('#a)','#k'+i+')')}<span>${b.p.length} plays</span></div></div></button>`).join('');
+const load=i=>{if(i===bi)return;bi=i;PL=BK[i].p;$('pn').textContent=BK[i].n;$('pc').textContent=`${PL.length} plays and growing.`;
+  rail.innerHTML=PL.map((p,k)=>`<button class="metal" data-i="${k}"><strong>${p[0]}</strong><em>${p[1]}</em>${art(p,1)}<small>${BK[i].n} play ${k+1}</small><i></i></button>`).join('');rail.scrollLeft=0;
+  [...rail.children].forEach(b=>{shine(b);calm?b.classList.add('go'):po.observe(b)});glint()};
+const pick=i=>{load(i);[...shelf.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)})};
+shelf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('on'))$('plays').scrollIntoView();else pick(+b.dataset.b)});
+load(0);{const m=location.hash.match(/^#(\w+)-(\d+)$/),k=m?BK.findIndex(b=>b.n.toLowerCase()===m[1]):-1,q=k>=0&&BK[k].p[m[2]-1];
+if(q){pick(k);$('plays').scrollIntoView({behavior:'instant'});const c=rail.children[m[2]-1];rail.scrollLeft=c.offsetLeft-22;setTimeout(()=>c.click(),500)}
+else if(calm)pick(0);else{const so=new IntersectionObserver(e=>{if(e[0].isIntersecting){so.disconnect();setTimeout(()=>shelf.querySelector('.on')||pick(0),250)}},{threshold:.7});so.observe(shelf)}}
 const mv=d=>rail.scrollBy({left:d*(rail.firstChild.offsetWidth+18),behavior:calm?'auto':'smooth'});$('pv').onclick=()=>mv(-1);$('nx').onclick=()=>mv(1);
 rail.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();mv(d)}});
 /* ---- words light up, nav follows ---- */
