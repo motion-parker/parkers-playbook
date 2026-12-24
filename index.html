@@ -200,6 +200,13 @@ dialog::backdrop{background:#0000007a;-webkit-backdrop-filter:blur(14px);backdro
 .in6{color:#b5b5ba;margin-bottom:12px}.cs{border-top:1px solid #ffffff2b;padding-top:22px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;font-weight:600}
 .pill.w{background:#fff;color:#000;padding:14px 28px}.pill.w:hover{background:#dcdce1}
 #x{position:sticky;float:right;top:18px;margin:18px 18px 0 0;width:44px;height:44px;border:0;border-radius:50%;background:#e8e8ed;cursor:pointer;display:grid;place-items:center;z-index:2}
+.xx,.oo{transform-box:fill-box;transform-origin:center}
+#rail .dr,#rail .tp{animation:none}#rail button:not(.go) :is(.dr,.tp,.xx,.oo){opacity:0}
+#rail .go .oo{animation:pp .45s var(--d,0s) cubic-bezier(.2,1.6,.4,1) backwards}
+#rail .go .xx{animation:pp .45s calc(var(--d,0s) + .2s) cubic-bezier(.2,1.6,.4,1) backwards}#rail .go .xx+.xx{animation-delay:calc(var(--d,0s) + .32s)}
+#rail .go .dr{animation:dr 1.25s calc(var(--d,0s) + .4s) cubic-bezier(.5,0,.2,1) backwards}
+#rail .go .tp{animation:tp .2s calc(var(--d,0s) + 1.5s) backwards}
+@keyframes pp{from{opacity:0;transform:scale(.2)}}
 .dr{stroke-dasharray:1 1;animation:dr 1.3s .25s cubic-bezier(.5,0,.2,1) backwards}.tp{animation:tp .2s 1.4s backwards}@keyframes tp{from{opacity:0}}@keyframes dr{from{stroke-dashoffset:1}}
 </style>
 <section class="g" id="plays">
@@ -346,9 +353,9 @@ const PL=[
 ["Handle the basics","Sleep, water, daylight.",[60,180],[[196,176]],'M78 180H128C196 180 60 60 130 52H240',["Go to bed at the same time most nights", "Drink water before coffee", "Get outside in the morning"],false],
 ["Be where you are","Most of your stress isn't happening right now.",[60,112],[[150,112]],'M60 94C60 20 240 20 240 100',["Notice when your mind has left the room", "Take one slow breath", "Go back to whoever's in front of you"],false],
 ["Do honest work","Say it, do it, stand behind it.",[50,176],[[104,64],[196,64]],'M50 158C60 90 90 130 104 130S140 90 150 90 180 130 196 130 230 80 246 50',["Tell people exactly what they're getting", "Charge what's fair and don't apologize for it", "Finish what you said you'd finish"],false]];
-const art=(p,a)=>`<svg viewBox="0 0 300 220" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><marker id="${a?'b':'a'}" viewBox="0 0 20 20" refX="14" refY="10" markerWidth="5" markerHeight="5" orient="auto"><path d="M5 2 14 10 5 18" stroke="#fff" stroke-width="4" fill="none"/></marker></defs>${p[3].map(([x,y])=>`<path stroke="#77777d" d="M${x-10} ${y-10}l20 20M${x+10} ${y-10}l-20 20"/>`).join('')}<circle cx="${p[2][0]}" cy="${p[2][1]}" r="14"/><path d="${p[4]}" ${a?'class="dr" pathLength="1"':'marker-end="url(#a)"'}/>${a?`<path class="tp" d="${p[4]}" stroke="none" marker-end="url(#b)"/>`:''}</svg>`;
+const art=(p,a)=>`<svg viewBox="0 0 300 220" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><marker id="${a?'b':'a'}" viewBox="0 0 20 20" refX="14" refY="10" markerWidth="5" markerHeight="5" orient="auto"><path d="M5 2 14 10 5 18" stroke="#fff" stroke-width="4" fill="none"/></marker></defs>${p[3].map(([x,y])=>`<path class="xx" stroke="#77777d" d="M${x-10} ${y-10}l20 20M${x+10} ${y-10}l-20 20"/>`).join('')}<circle class="oo" cx="${p[2][0]}" cy="${p[2][1]}" r="14"/><path d="${p[4]}" ${a?'class="dr" pathLength="1"':'marker-end="url(#a)"'}/>${a?`<path class="tp" d="${p[4]}" stroke="none" marker-end="url(#b)"/>`:''}</svg>`;
 const rail=$('rail'),dlg=$('dlg');
-rail.innerHTML=PL.map((p,i)=>`<button class="metal" data-i="${i}"><strong>${p[0]}</strong><em>${p[1]}</em>${art(p)}<small>${p[6]?'Play it':'Coming soon'}</small><i></i></button>`).join('');
+rail.innerHTML=PL.map((p,i)=>`<button class="metal" data-i="${i}"><strong>${p[0]}</strong><em>${p[1]}</em>${art(p,1)}<small>${p[6]?'Play it':'Coming soon'}</small><i></i></button>`).join('');
 rail.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PL[b.dataset.i];const fill=()=>{$('sheet').innerHTML=`<h3 id="dt">${p[0]}</h3><p class="sub">${p[1]}</p>${art(p,1)}${p[6]?'':'<p class="in6">The short version</p>'}<ol>${p[5].map(t=>`<li><b>${t}</b></li>`).join('')}</ol>${p[6]?'':'<p class="cs"><span>Full play coming soon.</span><a class="pill w" href="https://ig.me/m/parker.motion">Message me for first look</a></p>'}`;dlg.showModal();dlg.scrollTop=0};from=b;morph(b,dlg,fill)});
 let from=null;const VT=document.startViewTransition&&!calm;dlg.classList.toggle('vt',!!VT);
 function morph(a,b,f){if(!VT)return f();a.style.viewTransitionName='pc';document.startViewTransition(()=>{a.style.viewTransitionName='';b.style.viewTransitionName='pc';f()}).finished.finally(()=>b.style.viewTransitionName='')}
@@ -357,6 +364,8 @@ $('x').onclick=shut;dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
 /* light follows the pointer, or the swipe on a phone */
 document.querySelectorAll('.metal').forEach(m=>{m.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=m.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;m.style.setProperty('--x',x*100+'%');m.style.setProperty('--y',y*100+'%');if(!calm){m.style.setProperty('--ry',(x-.5)*14+'deg');m.style.setProperty('--rx',(.5-y)*10+'deg')}});m.addEventListener('pointerleave',()=>{m.style.setProperty('--rx','0deg');m.style.setProperty('--ry','0deg')})});
 const glint=()=>[...rail.children].forEach(m=>{const b=m.getBoundingClientRect();m.style.setProperty('--x',110-(b.left+b.width/2)/innerWidth*100+'%')});rail.addEventListener('scroll',glint,{passive:true});glint();
+/* each card draws its play when it slides into view, and again if you swipe back to it */
+if(calm)[...rail.children].forEach(b=>b.classList.add('go'));else{const po=new IntersectionObserver(es=>{let n=0;es.sort((a,b)=>a.target.dataset.i-b.target.dataset.i).forEach(e=>{const c=e.target;if(e.intersectionRatio>=.6){if(!c.classList.contains('go')){c.style.setProperty('--d',n++*.22+'s');c.classList.add('go')}}else if(e.intersectionRatio<.2)c.classList.remove('go')})},{threshold:[0,.2,.6]});[...rail.children].forEach(b=>po.observe(b))}
 const mv=d=>rail.scrollBy({left:d*(rail.firstChild.offsetWidth+18),behavior:calm?'auto':'smooth'});$('pv').onclick=()=>mv(-1);$('nx').onclick=()=>mv(1);
 rail.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();mv(d)}});
 /* ---- words light up, nav follows ---- */
