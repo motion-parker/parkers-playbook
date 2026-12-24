@@ -1,6 +1,6 @@
-# Parker's Playbook
+# Playbooks by Parker
 
-Parker Harris's personal brand site. Free plays for work and life, currently in coming soon mode.
+Parker Harris's personal brand site, live at [playbooksbyparker.com](https://playbooksbyparker.com). Free plays for work and life, currently in coming soon mode.
 
 One page, no build step. Open `index.html` in a browser and it runs.
 
@@ -12,6 +12,7 @@ One page, no build step. Open `index.html` in a browser and it runs.
 | `parker.jpg` | Photo in the "Hi, I'm Parker" section |
 | `face.jpg` | Profile pic on the tweet cards |
 | `signature.png` | Signature, shown if the handwriting animation can't run |
+| `CNAME` | Connects the site to playbooksbyparker.com. Don't delete it |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## Common changes
