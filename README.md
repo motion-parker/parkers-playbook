@@ -12,6 +12,10 @@ One page, no build step. Open `index.html` in a browser and it runs.
 | `parker.jpg` | Photo in the "Hi, I'm Parker" section |
 | `face.jpg` | Profile pic on the tweet cards |
 | `signature.png` | Signature, shown if the handwriting animation can't run |
+| `share.jpg` | Preview image when the link is shared |
+| `favicon.png`, `apple-touch-icon.png` | Browser tab and home screen icons |
+| `404.html` | Page people see on a broken link |
+| `robots.txt`, `sitemap.xml` | For Google and other search engines |
 | `CNAME` | Connects the site to playbooksbyparker.com. Don't delete it |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 

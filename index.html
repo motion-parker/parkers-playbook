@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playbooks by Parker</title>
+<meta name="description" content="Free plays for work and life from Parker Harris: business, focus, sleep, water, growth and people. Shrink a money goal and count your Saturdays.">
+<link rel="canonical" href="https://playbooksbyparker.com/">
+<meta name="theme-color" content="#000000">
+<meta name="author" content="Parker Harris">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Playbooks by Parker">
+<meta property="og:title" content="Playbooks by Parker">
+<meta property="og:description" content="Free sauce for work and life. You're early.">
+<meta property="og:url" content="https://playbooksbyparker.com/">
+<meta property="og:image" content="https://playbooksbyparker.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A black playbook cracked open with light pouring out, next to the words Playbooks by Parker">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://playbooksbyparker.com/#site","url":"https://playbooksbyparker.com/","name":"Playbooks by Parker","description":"Free plays for work and life.","publisher":{"@id":"https://playbooksbyparker.com/#parker"}},{"@type":"Person","@id":"https://playbooksbyparker.com/#parker","name":"Parker Harris","url":"https://playbooksbyparker.com/","image":"https://playbooksbyparker.com/parker.jpg","jobTitle":"Co-founder","worksFor":{"@type":"Organization","name":"Motion Marketing"},"sameAs":["https://www.instagram.com/parker.motion"]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="claude:search" content="Coming soon site for Playbooks by Parker, a personal brand site of free plays on sleep, water, focus, business, growth and people. A black book spins and opens as you scroll, with light flooding out of its pages, followed by a calculator that shrinks a money goal into daily conversations, a dot grid counting the Saturdays you have left, locked previews of six plays and a link to message for early access. Minimal product-page look in black, white and light gray.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -71,6 +90,7 @@ nav a.on{color:#000}
 @media(max-width:640px){nav a{padding:0 15px}#say1{top:max(90px,calc(9svh + 14px))}#say1 h1{font-size:min(21vw,15svh);line-height:.86}#say1 h1 span{display:block}#stage{--b:max(23svh,172px);bottom:var(--b);--w:min(58vw,35svh,calc((100svh - var(--b) - 104px - 36.5vw)/1.34))}#low{flex-direction:column;align-items:center;text-align:center;gap:16px}#low .sub{max-width:none;font-size:18px}}
 </style>
 <nav aria-label="Main"><div><a href="#scene">Playbook</a><a href="#tools">Tools</a><a href="#plays">Plays</a><a href="#parker">Parker</a><i id="dot"></i></div></nav>
+<main>
 <section id="scene">
   <div id="stick">
     <div class="say" id="say1"><h1><span>Playbooks</span> <span>by Parker</span></h1></div><div id="flood"></div>
@@ -149,7 +169,7 @@ nav a.on{color:#000}
   <h2>Count your Saturdays.</h2><p class="sub">Every dot is one. The bright ones are still yours.</p>
   <div class="seg" role="group" aria-label="Whose Saturdays"><button id="m0" aria-pressed="true">Mine</button><button id="m1" aria-pressed="false">With my kid</button></div>
   <div id="left"></div><p id="what"></p>
-  <div id="age"><label for="yr"><output id="yo"></output></label><input class="sl" type="range" id="yr" min="13" max="79" value="25"></div>
+  <div id="age"><label for="yr"><output id="yo"></output></label><input class="sl" type="range" id="yr" aria-label="Age" min="13" max="79" value="25"></div>
   <canvas id="dots" role="img" aria-label="A grid of dots, one for each Saturday"></canvas>
   <p id="last"></p>
 </section>
@@ -203,7 +223,7 @@ dialog::backdrop{background:#0000007a;-webkit-backdrop-filter:blur(14px);backdro
   <h2>Hi, I'm Parker.</h2>
   <p class="big"><b>Dad and husband first. Entrepreneur second.</b> Everything I know came from doing it. This is where I'm putting what works, so you can skip the part where it doesn't.</p>
   <div id="ink"><img id="sig" src="signature.png" width="900" height="330" alt="Parker Harris signature"></div>
-  <div id="facts"><div><b>2021</b><span>Doing marketing, advertising, websites and search ever since</span></div><figure class="hu"><img src="parker.jpg" width="1178" height="1168" alt="Parker in a hoodie, looking down at his phone in a plane cabin"></figure><div><b>2026</b><span>Co-founded Motion Marketing in Northwest Arkansas</span></div></div>
+  <div id="facts"><div><b>2021</b><span>Doing marketing, advertising, websites and search ever since</span></div><figure class="hu"><img src="parker.jpg" loading="lazy" decoding="async" width="1178" height="1168" alt="Parker in a hoodie, looking down at his phone in a plane cabin"></figure><div><b>2026</b><span>Co-founded Motion Marketing in Northwest Arkansas</span></div></div>
 </section>
 
 <style>
@@ -213,6 +233,7 @@ footer div{max-width:1000px;margin:auto;border-top:1px solid #2c2c2e;padding-top
 </style>
 <section class="k" style="padding-bottom:70px"><h2>Get in first.</h2><p class="sub">Message me the word PLAYBOOK. You'll hear before anybody else.</p>
   <p style="margin-top:40px"><a class="pill w" href="https://ig.me/m/parker.motion">Message me on Instagram</a></p></section>
+</main>
 <footer><p id="wm" aria-hidden="true">Playbooks</p><div><span>Playbooks by Parker</span><a href="https://www.instagram.com/parker.motion">@parker.motion</a></div></footer>
 
 <script>
@@ -339,7 +360,7 @@ rail.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];i
 /* ---- words light up, nav follows ---- */
 const big=document.querySelector('#parker .big');if(!calm){const w=n=>[...n.childNodes].forEach(k=>{if(k.nodeType===3){const f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim())return f.append(t);const s=document.createElement('span');s.textContent=t;f.append(s)});k.replaceWith(f)}else w(k)});w(big);big.style.color='#000'}
 const ws=[...big.querySelectorAll('span')],links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash));let was=-1;
-const track=()=>{const b=big.getBoundingClientRect(),q=(innerHeight*.88-b.top)/(innerHeight*.5);ws.forEach((s,i)=>s.style.color=q>i/ws.length?'#000':'#a1a1a6');
+const track=()=>{const b=big.getBoundingClientRect(),q=(innerHeight*.88-b.top)/(innerHeight*.5);ws.forEach((s,i)=>s.style.color=q>i/ws.length?'#000':'#8e8e93');
   let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)k=i});if(k!==was){was=k;links.forEach((a,i)=>a.classList.toggle('on',i===k));const d=$('dot').style;d.width=links[k].offsetWidth+'px';d.transform=`translateX(${links[k].offsetLeft}px)`}};
 /* the signature is written stroke by stroke: each ink pixel knows when the pen reaches it (red+blue = time, green = ink) */
 if(!calm){const box=$('ink'),im=new Image();im.onload=()=>{try{
